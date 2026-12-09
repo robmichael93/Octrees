@@ -67,4 +67,37 @@ public class FlyTo : MonoBehaviour
             NavigateTo(i, finalGoal);
         }
     }
+
+    void LateUpdate()
+    {
+        if (graph == null)
+        {
+            return;
+        }
+        if (getPathLength() == 0 || currentWP == getPathLength())
+        {
+            return;
+        }
+        if (Vector3.Distance(getPathPoint(currentWP).getNodeBounds().center, this.transform.position) <= accuracy)
+        {
+            currentWP++;
+        }
+
+        if (currentWP < getPathLength())
+        {
+            goal = getPathPoint(currentWP).getNodeBounds().center;
+            Vector3 lookAtGoal = new Vector3(goal.x, goal.y, goal.z);
+            Vector3 direction = lookAtGoal - this.transform.position;
+
+            this.transform.rotation = Quaternion.Slerp(this.transform.rotation, Quaternion.LookRotation(direction), Time.deltaTime * rotSpeed);
+            this.transform.Translate(0, 0, speed * Time.deltaTime);
+        }
+        else
+        {
+            if (getPathLength() == 0)
+            {
+                return;
+            }
+        }
+    }
 }

@@ -19,7 +19,7 @@ public class OctreeNode
     public int id;
     Bounds nodeBounds;
     Bounds[] childBounds;
-    public OctreeNode[] children = null;
+    [SerializeReference] public OctreeNode[] children = null;
     float minSize;
     List<OctreeObject> containedObjects = new List<OctreeObject>();
     OctreeNode parent;

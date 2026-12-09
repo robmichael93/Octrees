@@ -4,7 +4,7 @@ using UnityEngine;
 [System.Serializable]
 public class Node
 {
-    public List<Edge> edgeList = new List<Edge>();
+    [SerializeReference] public List<Edge> edgeList = new List<Edge>();
     [SerializeReference] public Node path = null;
     public OctreeNode octreeNode;
     public float f, g, h;
