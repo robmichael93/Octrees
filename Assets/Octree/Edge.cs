@@ -1,4 +1,5 @@
 
+[System.Serializable]
 public class Edge
 {
     public Node startNode;

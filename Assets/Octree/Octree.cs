@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
 
+[System.Serializable]
 public class Octree
 {
     public OctreeNode rootNode;
@@ -36,6 +36,34 @@ public class Octree
         {
             rootNode.AddObject(go);
         }
+    }
+
+    public int FindBindingNode(OctreeNode node, Vector3 position)
+    {
+        int found = -1;
+        if (node == null)
+        {
+            return -1;
+        }
+        if (node.children == null)
+        {
+            if (node.getContainedObjects().Count == 0 && node.getNodeBounds().Contains(position))
+            {
+                return node.id;
+            }
+        }
+        else
+        {
+            for (int i = 0; i < 8; i++)
+            {
+                found = FindBindingNode(node.children[i], position);
+                if (found >= 0)
+                {
+                    break;
+                }
+            }
+        }
+        return found;
     }
 
     public void GetEmptyLeaves(OctreeNode node)

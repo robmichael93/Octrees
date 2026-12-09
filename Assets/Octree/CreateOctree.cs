@@ -4,7 +4,7 @@ public class CreateOctree : MonoBehaviour
 {
     public GameObject[] worldObjects;
     public int nodeMinSize = 5;
-    Octree ot;
+    public Octree ot;
     Graph waypoints;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

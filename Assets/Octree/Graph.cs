@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 
+[System.Serializable]
 public class Graph
 {
     public List<Edge> edges = new List<Edge>();

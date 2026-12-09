@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using JetBrains.Annotations;
 using UnityEngine;
 
 public struct OctreeObject
@@ -13,6 +12,8 @@ public struct OctreeObject
         gameObject = go;
     }
 }
+
+[System.Serializable]
 public class OctreeNode
 {
     public int id;
