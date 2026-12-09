@@ -66,6 +66,11 @@ public class Octree
         return found;
     }
 
+    public int AddDestination(Vector3 destination)
+    {
+        return FindBindingNode(rootNode, destination);
+    }
+
     public void GetEmptyLeaves(OctreeNode node)
     {
         if (node == null)
