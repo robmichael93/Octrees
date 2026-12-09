@@ -57,13 +57,13 @@ public class Octree
             for (int i = 0; i < 8; i++)
             {
                 GetEmptyLeaves(node.children[i]);
-                for (int s = 0; s < 8; s++)
-                {
-                    if (s != i)
-                    {
-                        navigationGraph.AddEdge(node.children[i], node.children[s]);
-                    }
-                }
+                // for (int s = 0; s < 8; s++)
+                // {
+                //     if (s != i)
+                //     {
+                //         navigationGraph.AddEdge(node.children[i], node.children[s]);
+                //     }
+                // }
             }
         }
     }
@@ -125,7 +125,10 @@ public class Octree
                     }
                 }
             }
-            Debug.Log(neighbors.Count);
+            foreach (OctreeNode n in neighbors)
+            {
+                navigationGraph.AddEdge(emptyLeaves[i], n);
+            }
         }
     }
 }
